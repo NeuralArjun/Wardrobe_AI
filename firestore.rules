@@ -1,0 +1,286 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core identity and static validation helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isOptString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isReqString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 128));
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'displayName', 'email', 'city', 'favouritePalette',
+          'preferredAesthetics', 'visionAutoTag', 'duplicateDetection',
+          'privateVault', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'displayName', 'email', 'city', 'favouritePalette',
+          'preferredAesthetics', 'visionAutoTag', 'duplicateDetection',
+          'privateVault', 'avatarUrl', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && isReqString(data.displayName, 80)
+        && isReqString(data.email, 160)
+        && isOptString(data.city, 80)
+        && isOptString(data.favouritePalette, 160)
+        && isBoundedStringList(data.preferredAesthetics, 8)
+        && data.visionAutoTag is bool
+        && data.duplicateDetection is bool
+        && data.privateVault is bool
+        && (!('avatarUrl' in data) || isOptString(data.avatarUrl, 600))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGarment(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'brand', 'category', 'subcategory', 'color',
+          'material', 'season', 'formality', 'price', 'wears', 'status',
+          'careNote', 'lastWorn', 'imageUrl', 'isPacked', 'plannedCount',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'brand', 'category', 'subcategory', 'color',
+          'material', 'season', 'formality', 'price', 'wears', 'status',
+          'careNote', 'lastWorn', 'imageUrl', 'isPacked', 'plannedCount',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && isReqString(data.name, 100)
+        && isOptString(data.brand, 60)
+        && data.category in ['outerwear', 'tops', 'bottoms', 'footwear', 'dresses', 'accessories']
+        && isOptString(data.subcategory, 60)
+        && isOptString(data.color, 60)
+        && isOptString(data.material, 80)
+        && isOptString(data.season, 40)
+        && isOptString(data.formality, 40)
+        && (data.price is int || data.price is float) && data.price >= 0 && data.price <= 250000
+        && data.wears is int && data.wears >= 0 && data.wears <= 10000
+        && data.status in ['ready', 'laundry', 'dry-clean', 'ironing']
+        && isOptString(data.careNote, 240)
+        && isOptString(data.lastWorn, 40)
+        && isOptString(data.imageUrl, 600)
+        && data.isPacked is bool
+        && data.plannedCount is int && data.plannedCount >= 0 && data.plannedCount <= 365
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWearLog(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'dateLabel', 'itemCount', 'source',
+          'garmentIds', 'thumbnailUrl', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'dateLabel', 'itemCount', 'source',
+          'garmentIds', 'thumbnailUrl', 'createdAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && isReqString(data.title, 120)
+        && isReqString(data.dateLabel, 40)
+        && data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 20
+        && isOptString(data.source, 60)
+        && isBoundedStringList(data.garmentIds, 10)
+        && isOptString(data.thumbnailUrl, 600)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCalendarEntry(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'dayNumber', 'dayLabel', 'occasion', 'shortLabel',
+          'status', 'summary', 'garmentIds', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'dayNumber', 'dayLabel', 'occasion', 'shortLabel',
+          'status', 'summary', 'garmentIds', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.dayNumber is int && data.dayNumber >= 1 && data.dayNumber <= 31
+        && isReqString(data.dayLabel, 40)
+        && isReqString(data.occasion, 80)
+        && isOptString(data.shortLabel, 24)
+        && data.status in ['Scheduled', 'Worn']
+        && isOptString(data.summary, 200)
+        && isBoundedStringList(data.garmentIds, 8)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTripPlan(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'destination', 'duration', 'forecast',
+          'weightKg', 'itinerary', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'destination', 'duration', 'forecast',
+          'weightKg', 'itinerary', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && isReqString(data.destination, 80)
+        && isOptString(data.duration, 40)
+        && isOptString(data.forecast, 60)
+        && (data.weightKg is int || data.weightKg is float) && data.weightKg >= 0 && data.weightKg <= 100
+        && data.itinerary is list && data.itinerary.size() <= 10
+        && (data.itinerary.size() == 0 || data.itinerary[0] is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Private User Profile (owner-only PII isolation, no list)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'city', 'favouritePalette', 'preferredAesthetics',
+          'visionAutoTag', 'duplicateDetection', 'privateVault', 'avatarUrl', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId);
+
+      // Wardrobe garments subcollection
+      match /garments/{garmentId} {
+        allow get: if isValidId(userId) && isValidId(garmentId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(garmentId)
+          && isValidGarment(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(garmentId)
+          && isValidGarment(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'brand', 'category', 'subcategory', 'color', 'material',
+              'season', 'formality', 'price', 'careNote', 'imageUrl', 'updatedAt'
+            ]) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['wears', 'lastWorn', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'careNote', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['isPacked', 'plannedCount', 'updatedAt'])
+          );
+        allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(garmentId);
+      }
+
+      // Wear history logs subcollection
+      match /wearLogs/{logId} {
+        allow get: if isValidId(userId) && isValidId(logId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(logId)
+          && isValidWearLog(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(logId);
+      }
+
+      // Outfit calendar entries subcollection
+      match /calendarEntries/{entryId} {
+        allow get: if isValidId(userId) && isValidId(entryId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(entryId)
+          && isValidCalendarEntry(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(entryId)
+          && isValidCalendarEntry(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'dayNumber', 'dayLabel', 'occasion', 'shortLabel', 'status',
+            'summary', 'garmentIds', 'updatedAt'
+          ]);
+        allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(entryId);
+      }
+
+      // Travel packing trip plans subcollection
+      match /trips/{tripId} {
+        allow get: if isValidId(userId) && isValidId(tripId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(tripId)
+          && isValidTripPlan(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(tripId)
+          && isValidTripPlan(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'destination', 'duration', 'forecast', 'weightKg', 'itinerary', 'updatedAt'
+          ]);
+        allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(tripId);
+      }
+    }
+  }
+}

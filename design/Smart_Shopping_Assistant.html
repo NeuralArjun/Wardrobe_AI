@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Shopping Assistant — WARDROBE AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cc89af14332d1c95===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2E6B4F',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#121316',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1B1F',
+        'light-on-primary-container': '#E3E2E6',
+        'light-secondary': '#435E92',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E2FF',
+        'light-on-secondary-container': '#0E2F61',
+        'light-tertiary': '#4C4541',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECE0DB',
+        'light-on-tertiary-container': '#201A17',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#F0EEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#E3E2E7',
+        'light-on-surface-variant': '#46464B',
+        'light-outline': '#76777B',
+        'light-outline-variant': '#C7C6CB',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0EC',
+        'light-inverse-primary': '#C7C6CA',
+        'dark-primary': '#E4E2DE',
+        'dark-on-primary': '#1B1C1A',
+        'dark-primary-container': '#2F3034',
+        'dark-on-primary-container': '#E3E2E6',
+        'dark-secondary': '#ADC6FF',
+        'dark-on-secondary': '#0E2F61',
+        'dark-secondary-container': '#2A4679',
+        'dark-on-secondary-container': '#D8E2FF',
+        'dark-tertiary': '#CFC4BF',
+        'dark-on-tertiary': '#352F2C',
+        'dark-tertiary-container': '#352F2C',
+        'dark-on-tertiary-container': '#ECE0DB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#46464B',
+        'dark-on-surface-variant': '#C7C6CB',
+        'dark-outline': '#909095',
+        'dark-outline-variant': '#46464B',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#5E5E62',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Persistent Desktop Sidebar -->
+    <aside class="hidden md:flex md:w-60 md:flex-col md:justify-between border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-lg shrink-0 min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="headline-md">WARDROBE AI</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Your Style. Your Intelligence.</span>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Home Dashboard</span>
+          </a>
+          <a href="../my-wardrobe/MyWardrobe.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checkroom</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">My Wardrobe</span>
+          </a>
+          <a href="../add-clothing/AddClothing.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_a_photo</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Clothing</span>
+          </a>
+          <a href="../ai-outfit-studio/AIOutfitStudio.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Outfit Studio</span>
+          </a>
+          <a href="../analytics/Analytics.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">insights</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Analytics</span>
+          </a>
+        </nav>
+
+        <div class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+          <span class="px-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Care &amp; Planning</span>
+          <a href="../outfit-calendar/OutfitCalendar.html" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="font-body text-body-md" data-design-text-token="body-md">Outfit Calendar</span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">3</span>
+          </a>
+          <a href="../laundry-manager/LaundryManager.html" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="font-body text-body-md" data-design-text-token="body-md">Laundry Manager</span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4</span>
+          </a>
+          <a href="../shopping-assistant/ShoppingAssistant.html" aria-current="page" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+            <span class="font-body text-body-md" data-design-text-token="body-md">Shopping Assistant</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <button id="theme-toggle" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="flex items-center justify-between w-full px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Appearance</span>
+          <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoyzASwFd_mJqRBI3vO8kz8HLdT1i4PkGDY80rfTedDbHdgo89iEXa6lZ2xtQtx68stXXsF8iq4KAg5mJtNwGIolXStKnViWpF5vbsdOOegehR1bIAz6MuucDDzed2d2YWpSHjYmRVtkqAnMjbnkGhBA4BscNsPG-KwqNoQYrASCISopqqsDl459GlorJCbIKDSDGkAxZnpLBB4AF-DdK6NsLqd1-MZ2aefoh4rkCbFS5UD3R9" alt="Maya Lin" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant" data-stitch-original-src="6823d3c16e463978===../../images/avatar_maya.jpg">
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-lg">Maya Lin</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">San Francisco · 64 pcs</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-gutter-lg md:p-page-margin pb-24 md:pb-page-margin">
+      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
+        <!-- Header -->
+        <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">Smart Shopping Assistant</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Evaluate a prospective purchase against your 64 existing pieces before buying.
+            </p>
+          </div>
+          <button id="evaluate-btn" type="button" data-component-id="button-accent" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary hover:opacity-90 transition-opacity shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Evaluate Purchase</span>
+          </button>
+        </header>
+
+        <!-- Split Product Input + AI Compatibility Verdict -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left 5 cols: Prospective Item -->
+          <div class="lg:col-span-5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="aspect-[3/4] rounded bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDw4gOGF0J54NJPYqOHA-t28MyW__F4G7hidBDtdKVJHVt6BkDFbVBHCt4zXhU7QTzvvjPXv6QmLfgv13pGWjZnU5ONAGk3qtpHGCf0bLwt57gKpy4k2M0GYdIf-HIh35koLu22h-rtPHRZIUb2bVgIFpohn3t8LhriAt23uGcCUvf12ZUFkbKF47q88ie54ryqYpDqFq_A_Eiy1tQeuDzHhfdvWfAWdG0Wa8FsE4VsE1FtdI0RQ1PZBr0N1FA" alt="Taupe Suede Chelsea Boots" class="w-full h-full object-cover" data-stitch-original-src="1af629e2fb475cfb===../../images/garment_suede_boots.jpg">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Taupe Suede Chelsea Boots</span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">Common Projects · $340</span>
+            </div>
+
+            <label class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Upload Different Product</span>
+              <input type="file" accept="image/*" class="sr-only">
+            </label>
+          </div>
+
+          <!-- Right 7 cols: AI Compatibility Analysis -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <!-- Verdict Card -->
+            <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-secondary dark:border-dark-secondary p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success text-on-success shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Good Addition</span>
+                </span>
+                <span class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="mono-md">89% Wardrobe Match</span>
+              </div>
+
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+                High Versatility · Zero Overlap
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                You have no taupe or suede ankle boots. This pairs cleanly with 14 existing outfits and lowers your projected winter cost-per-wear.
+              </p>
+
+              <div class="grid grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">New Combos</span>
+                  <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">14 outfits</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Similarity</span>
+                  <span class="font-mono text-mono-md text-success tabular-nums">24% max</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Est. 1-Yr CPW</span>
+                  <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">$10.60</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Matching Existing Wardrobe Items -->
+            <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Matches 18 Pieces in Your Wardrobe</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAPjBuC3y2oMc-JuoaDa-6VnBzzlg8fSqi8jbuRayBctGf6cSMqUlw1-cQAG_ZBxB9fsL59_MRgkM9GnlRosadhQPThLD2R-cSbF-GDXGpp_OSSHOR6AUSeeOW59_VIz-2vdJiJZqB7EISi29t2-usCh7O3GxwOA7AfNFAXKtV-yQ_Qq2jJGG3GDoyi6lISDF1PU0fjP4l5crv_YAeNctUVtAoQPxCVxN0Qmd6DjCKe1c9r67HwYygjqxsWbE" alt="Camel Cashmere Coat" class="aspect-[3/4] w-full rounded object-cover border border-light-outline-variant dark:border-dark-outline-variant" data-stitch-original-src="563d94e42ad66e26===../../images/garment_camel_coat.jpg">
+                  <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="body-md">Camel Coat</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyxAy1ZKbK8Ntd-bBbYhc7VyVDXjbcITv7MLq9g344iskHanZr6orXv-xrZrkdPEm7prwYgRCiO-ymfrzlGXYjEpIj118F3T6Zu02utVI0TD8bTs4JzGufyJ5Zetj0B6aCJ5t7lsaiaXl1s7AP3ijYvbIQG7TVYULiWXq0WUghFriTnJkjYX6DXH5DwpLpYn-h50_0JV8W59zPfpvbW7holLH4OefCWpEU8cZzb4qvW8kXU4mlUjq5oGovBw" alt="Raw Selvedge Denim" class="aspect-[3/4] w-full rounded object-cover border border-light-outline-variant dark:border-dark-outline-variant" data-stitch-original-src="ce0c9632273a84e5===../../images/garment_raw_denim.jpg">
+                  <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="body-md">Raw Denim</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC03u2ztzfNZ-5LxOZfe0pGwQpOuh0oq0SH-YCn5aXU1ByYGw1v0kCJAxOrvHNXIhLVJ3i48vdRvw5lW0H5sC-zjsE987U4LqhkC8hvBYs0N-lH8RxarrJMUF4ldSo6OfY4MTJhcygLi2eXOwOXjDStyjIqcel0TjECp3TQhGEZd3ba-EDvBE9__kkPsFQQIwRHs-Ecn57x6zxPacPPkvnIEKuZsC7s-DS7uqBBFTuN2TKivIlo0IBqLmUSW2ERlXKtd9Q" alt="Pleated Wool Trousers" class="aspect-[3/4] w-full rounded object-cover border border-light-outline-variant dark:border-dark-outline-variant" data-stitch-original-src="9f93f29f6a8bfb1d===../../images/garment_pleated_trousers.jpg">
+                  <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="body-md">Wool Trousers</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDO4Rfi2U7yb0bPYEvmYjH20LOdCjxGix3ctRAGja7GG2N1fjiue66gcDOi6NLDtw2-2e9cwMPrLtjg1UpVdi9BIbBVYcoNe83IVVV2seTr7GGunwx0INRnoFLYcoMiEeztaF23AetsjtYDyM-zkfyQLhgQBOh3wbdMJQkrYbhLM4_4B41mSuvWBPHK02WHd3qTB9Wk30VZ_dbAX2j3oylaiNqrmBAdyMmp_ouJYS7VKzIWhuk0JUlo655jQiB0" alt="Ivory Silk Blouse" class="aspect-[3/4] w-full rounded object-cover border border-light-outline-variant dark:border-dark-outline-variant" data-stitch-original-src="7c1c4a54765628e7===../../images/garment_silk_blouse.jpg">
+                  <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="body-md">Silk Blouse</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="eval-feedback" hidden class="rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container px-gutter-md py-gutter-sm font-body text-body-md">
+              Compatibility analysis refreshed against 64 cataloged pieces.
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-around py-gutter-sm px-gutter-sm">
+    <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]">home</span>
+      <span class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="../my-wardrobe/MyWardrobe.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]">checkroom</span>
+      <span class="font-label text-label-sm">Wardrobe</span>
+    </a>
+    <a href="../outfit-calendar/OutfitCalendar.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+      <span class="font-label text-label-sm">Calendar</span>
+    </a>
+    <a href="../laundry-manager/LaundryManager.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]">local_laundry_service</span>
+      <span class="font-label text-label-sm">Laundry</span>
+    </a>
+    <a href="../shopping-assistant/ShoppingAssistant.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+      <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">shopping_bag</span>
+      <span class="font-label text-label-sm">Shop</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const root = document.documentElement;
+      try {
+        if (localStorage.getItem('wardrobe_theme') === 'dark') {
+          root.classList.add('dark');
+          if (icon) icon.textContent = 'light_mode';
+        }
+      } catch (e) {}
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+          try { localStorage.setItem('wardrobe_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+      }
+
+      const evalBtn = document.getElementById('evaluate-btn');
+      const evalFeedback = document.getElementById('eval-feedback');
+      if (evalBtn && evalFeedback) {
+        evalBtn.addEventListener('click', function () {
+          evalFeedback.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

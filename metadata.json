@@ -1,0 +1,6 @@
+{
+  "name": "WARDROBE AI",
+  "description": "Your personal editorial wardrobe catalog, AI outfit studio, cost-per-wear analytics, laundry manager, outfit calendar, shopping assistant, and travel packing planner.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

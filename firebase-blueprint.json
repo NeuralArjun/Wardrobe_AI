@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, style preferences, and privacy settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "city": { "type": "string", "maxLength": 80 },
+        "favouritePalette": { "type": "string", "maxLength": 160 },
+        "preferredAesthetics": { "type": "array", "description": "Up to 8 selected style tags." },
+        "visionAutoTag": { "type": "boolean" },
+        "duplicateDetection": { "type": "boolean" },
+        "privateVault": { "type": "boolean" },
+        "avatarUrl": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "email", "city", "favouritePalette", "preferredAesthetics", "visionAutoTag", "duplicateDetection", "privateVault", "createdAt", "updatedAt"]
+    },
+    "Garment": {
+      "title": "Garment",
+      "description": "A cataloged wardrobe garment owned by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "brand": { "type": "string", "maxLength": 60 },
+        "category": { "type": "string", "enum": ["outerwear", "tops", "bottoms", "footwear", "dresses", "accessories"] },
+        "subcategory": { "type": "string", "maxLength": 60 },
+        "color": { "type": "string", "maxLength": 60 },
+        "material": { "type": "string", "maxLength": 80 },
+        "season": { "type": "string", "maxLength": 40 },
+        "formality": { "type": "string", "maxLength": 40 },
+        "price": { "type": "number" },
+        "wears": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ready", "laundry", "dry-clean", "ironing"] },
+        "careNote": { "type": "string", "maxLength": 240 },
+        "lastWorn": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "isPacked": { "type": "boolean" },
+        "plannedCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "brand", "category", "subcategory", "color", "material", "season", "formality", "price", "wears", "status", "careNote", "lastWorn", "imageUrl", "isPacked", "plannedCount", "createdAt", "updatedAt"]
+    },
+    "WearLog": {
+      "title": "WearLog",
+      "description": "Recorded outfit wear history entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "dateLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "itemCount": { "type": "integer" },
+        "source": { "type": "string", "maxLength": 60 },
+        "garmentIds": { "type": "array", "description": "Up to 10 garment IDs." },
+        "thumbnailUrl": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "dateLabel", "itemCount", "source", "garmentIds", "thumbnailUrl", "createdAt"]
+    },
+    "CalendarEntry": {
+      "title": "CalendarEntry",
+      "description": "Planned or worn outfit scheduled for a specific calendar date.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dayNumber": { "type": "integer" },
+        "dayLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "occasion": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "shortLabel": { "type": "string", "maxLength": 24 },
+        "status": { "type": "string", "enum": ["Scheduled", "Worn"] },
+        "summary": { "type": "string", "maxLength": 200 },
+        "garmentIds": { "type": "array", "description": "Up to 8 garment IDs." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dayNumber", "dayLabel", "occasion", "shortLabel", "status", "summary", "garmentIds", "createdAt", "updatedAt"]
+    },
+    "TripPlan": {
+      "title": "TripPlan",
+      "description": "Travel packing trip metadata and 5-day outfit plan.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "destination": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "duration": { "type": "string", "maxLength": 40 },
+        "forecast": { "type": "string", "maxLength": 60 },
+        "weightKg": { "type": "number" },
+        "itinerary": { "type": "array", "description": "Up to 10 day-plan entries." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "destination", "duration", "forecast", "weightKg", "itinerary", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private profile and preferences strictly isolated per user."
+    },
+    "/users/{userId}/garments/{garmentId}": {
+      "schema": { "$ref": "#/entities/Garment" },
+      "description": "Personal wardrobe garments catalog owned by userId."
+    },
+    "/users/{userId}/wearLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WearLog" },
+      "description": "Wear history entries logged by userId."
+    },
+    "/users/{userId}/calendarEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/CalendarEntry" },
+      "description": "Outfit calendar scheduled and worn entries owned by userId."
+    },
+    "/users/{userId}/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/TripPlan" },
+      "description": "Travel packing capsule plan owned by userId."
+    }
+  }
+}
